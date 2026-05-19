@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srijani Ghosh | Technical Writing Portfolio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --blue: #016AD6;
+    --blue-dark: #014f9f;
+    --orange: #FCA304;
+    --text: #1a1a1a;
+    --muted: #5f6673;
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --border: #dce4ef;
+    --tag: #e8f0fb;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.58;
+    font-size: 15px;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 28px; }
+  .hero {
+    background: linear-gradient(135deg, #0b1830, #016AD6);
+    color: #fff;
+    border-radius: 22px;
+    padding: 38px;
+    margin-bottom: 22px;
+    box-shadow: 0 18px 50px rgba(1, 106, 214, 0.18);
+  }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(252, 163, 4, 0.18);
+    color: #ffd27a;
+    border: 1px solid rgba(252, 163, 4, 0.4);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.05;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .subtitle {
+    color: rgba(255,255,255,0.86);
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    max-width: 760px;
+    color: rgba(255,255,255,0.78);
+    font-size: 15.5px;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .contact a, .contact span { color: #fff; opacity: 0.92; }
+  .nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0 26px;
+  }
+  .nav a {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 13px;
+    color: var(--blue-dark);
+    font-weight: 650;
+    font-size: 13px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .num { color: var(--blue); font-weight: 800; font-size: 28px; line-height: 1; }
+  .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; margin-top: 6px; }
+  section { margin-bottom: 30px; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: end;
+    margin-bottom: 14px;
+  }
+  h2 { font-size: 23px; color: var(--text); }
+  .section-note { color: var(--muted); max-width: 760px; font-size: 14px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 26px rgba(16, 24, 40, 0.04);
+  }
+  .card.featured { border-top: 4px solid var(--orange); }
+  .type {
+    font-size: 11px;
+    letter-spacing: .7px;
+    color: var(--blue);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h3 { font-size: 16px; line-height: 1.3; margin-bottom: 8px; }
+  .desc { color: var(--muted); font-size: 13.5px; margin-bottom: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .tag {
+    background: var(--tag);
+    color: var(--blue-dark);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 650;
+  }
+  .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .btn:hover { background: var(--blue-dark); color: #fff; text-decoration: none; }
+  .btn.secondary {
+    background: #fff;
+    color: var(--blue);
+    border: 1px solid var(--border);
+  }
+  .compact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .mini {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .mini h3 { margin-bottom: 6px; }
+  .mini ul { padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+  .mini li { margin-bottom: 5px; }
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 28px;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .page { padding: 16px; }
+    .hero { padding: 28px 22px; border-radius: 16px; }
+    .grid, .compact { grid-template-columns: 1fr; }
+    .section-head { display: block; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .page { padding: 14px; max-width: 100%; }
+    .hero { box-shadow: none; padding: 24px; }
+    .card, .mini, .stat { box-shadow: none; break-inside: avoid; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">Documentation portfolio</div>
+    <h1>Srijani Ghosh</h1>
+    <div class="subtitle">Senior Technical Writer, Enterprise SaaS Documentation, Doc-as-Code Specialist</div>
+    <p>
+      Senior technical writer specializing in enterprise SaaS, analytics platforms, and doc-as-code workflows.</p>
+      &nbsp;
+    <p>Portfolio includes API documentation, administrator guides, release documentation, SOPs, and structured documentation systems for healthcare and data analytics products.
+    </p>
+    <div class="contact">
+      <span>Newtown, Kolkata</span>
+      <a href="mailto:ghoshsrijani.freelancer@gmail.com">ghoshsrijani.freelancer@gmail.com</a>
+      <a href="https://www.linkedin.com/in/srijani-ghosh/" target="_blank" rel="noopener noreferrer">linkedin.com/in/srijani-ghosh</a>
+      <span>+91 7003705828</span>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="#featured">Featured samples</a>
+    <a href="#api-docs">API docs</a>
+    <a href="#product-docs">Product documentation</a>
+    <a href="#process">Process and standards</a>
+    <a href="#content">Technical content</a>
+    <a href="#experience">Documentation impact</a>
+  </nav>
+
+  <div class="stats">
+    <div class="stat"><div class="num">6+</div><div class="label">Years in writing</div></div>
+    <div class="stat"><div class="num">6</div><div class="label">Major platform releases</div></div>
+    <div class="stat"><div class="num">40+</div><div class="label">Page style guide and SOP</div></div>
+    <div class="stat"><div class="num">HTML PDF Web</div><div class="label">Publishing formats</div></div>
+  </div>
+
+  <section id="featured">
+    <div class="section-head">
+      <div>
+        <h2>Featured samples</h2>
+        <p class="section-note">Selected enterprise documentation samples covering release planning, release strategy, installation documentation, developer guides, process standards, and customer-facing communication assets.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card featured">
+        <div class="type">Documentation standards</div>
+        <h3>Documentation development process</h3>
+        <p class="desc">Process reference for documentation workflow, review expectations, standards, and repeatable team practices.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1ezH1yC5dztGlf5g4UGOx_JqGoGoRcy1f/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Style guide</span><span class="tag">SOP</span><span class="tag">Process</span></div>
+      </article>
+      <article class="card featured">
+        <div class="type">Release strategy</div>
+        <h3>Strategies for upcoming releases</h3>
+        <p class="desc">Release-aligned planning sample showing content scope, documentation priorities, and update planning for product releases.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/10aPD8Pp1DcRh5gtD8Eix9fPl_sUyrSY6/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Roadmap</span><span class="tag">Release planning</span><span class="tag">Content ops</span></div>
+      </article>
+      <article class="card featured">
+        <div class="type">Installation guide</div>
+        <h3>mcube 5.4 installation manual</h3>
+        <p class="desc">Enterprise installation documentation for platform setup, deployment steps, and technical configuration.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1pru_2DxgrdTLXj3vVukGk8aNV6aSAfeV/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Installation</span><span class="tag">Admin docs</span><span class="tag">SaaS</span></div>
+      </article>
+      <article class="card featured">
+        <div class="type">Release notes</div>
+        <h3>mcube 5.4 release notes</h3>
+        <p class="desc">Product release documentation summarizing feature changes, updates, fixes, and user-facing release context.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1pzzuDnqcuOHebkoNeEQqWIHXR1n0P6x8/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Release notes</span><span class="tag">Product updates</span><span class="tag">Agile</span></div>
+      </article>
+      <article class="card featured">
+        <div class="type">Developer guide</div>
+        <h3>Genie developer guide</h3>
+        <p class="desc">Developer-oriented guide for a product module, focused on implementation context and technical user enablement.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1ZcwSBmWNXEMYN0Z0CXX3ZaUvEhuJx3DB/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Developer docs</span><span class="tag">Product module</span><span class="tag">Technical guide</span></div>
+      </article>
+      <article class="card featured">
+        <div class="type">Email template</div>
+        <h3>Pipeline execution notification</h3>
+        <p class="desc">HTML notification template for product workflow status, showing customer-facing microcopy and structured messaging.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1vjphVdWMXKnQGBafUXdBSopX1f8ASlM6/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">Notification</span><span class="tag">UX writing</span></div>
+      </article>
+    </div>
+  </section>
+
+
+  <section id="api-docs">
+    <div class="section-head">
+      <div>
+        <h2>API and developer documentation</h2>
+        <p class="section-note">Developer-focused documentation samples covering API workflows, implementation guidance, onboarding documentation, integration support, and engineering enablement for enterprise SaaS platforms.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card featured">
+        <div class="type">API docs · Developer guide</div>
+        <h3>SemantX API documentation and integration guide</h3>
+        <p class="desc">Developer-facing API documentation covering semantic search workflows, request and response structures, authentication flows, endpoint behavior, integration guidance, and implementation support for enterprise AI and analytics environments.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1HiWt8NuwsTFYiIB0Mu2Q5dBXY0evt4LJ/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">API docs</span><span class="tag">Developer docs</span><span class="tag">AI platform</span><span class="tag">Integration guide</span><span class="tag">Enterprise SaaS</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Developer onboarding</div>
+        <h3>tcgmcube customization framework handbook</h3>
+        <p class="desc">Developer onboarding documentation explaining framework architecture, setup steps, GitLab access, development planning, integration testing, and movement across QA and client environments.</p>
+        <div class="links"><span class="btn secondary">Available on request</span></div>
+        <div class="tags"><span class="tag">Developer handbook</span><span class="tag">Framework docs</span><span class="tag">GitLab</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Technical enablement</div>
+        <h3>What this sample demonstrates</h3>
+        <p class="desc">Ability to translate engineering workflows into clear implementation guidance, document API behavior in context, structure code-heavy content, and support developers building custom solutions on enterprise platforms.</p>
+        <div class="tags"><span class="tag">Engineering collaboration</span><span class="tag">Implementation docs</span><span class="tag">Enterprise SaaS</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="product-docs">
+    <div class="section-head">
+      <div>
+        <h2>Product documentation library</h2>
+        <p class="section-note">User-focused product documentation samples covering analytics workflows, reporting functionality, operational tasks, and enterprise platform guidance.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="type">User manual</div>
+        <h3>BI user manual</h3>
+        <p class="desc">Guide for product users working with a platform module and related workflows.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1rAcLUbCqrqFjKe_SUBxkWQRooPUQ9fpA/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">User docs</span><span class="tag">Module guide</span></div>
+      </article>
+      <article class="card">
+        <div class="type">User manual</div>
+        <h3>Workbench user manual</h3>
+        <p class="desc">User-focused documentation for platform workbench tasks, UI flows, and operational guidance.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1fRs8DvgDhqrT7LzaDi-PAfS9OrjyKdGA/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Workflow docs</span><span class="tag">Admin users</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Workflow guide</div>
+        <h3>MorpheX user manual</h3>
+        <p class="desc">Documentation for pipeline and workflow functionality, written for platform users and administrators.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1PiKvpR9NqFECT_iyDzzeGqlBN4YuoEnq/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Pipeline docs</span><span class="tag">Workflow</span></div>
+      </article>
+      <article class="card">
+        <div class="type">User manual</div>
+        <h3>Excel upload</h3>
+        <p class="desc">Task-oriented guide for upload workflows, data handling, and user actions inside the platform.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1MmcYDfbutj74KE5bTRK4KrLkNxWvL9t8/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Task guide</span><span class="tag">Data workflows</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Reporting docs</div>
+        <h3>Report designer</h3>
+        <p class="desc">Guide for creating and managing reporting outputs within an analytics product environment.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1k4RQDGzDqv-2gSihaGixyPH8ZVaku-Ck/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Analytics</span><span class="tag">Reporting</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Reporting docs</div>
+        <h3>Report bursting</h3>
+        <p class="desc">Documentation for report distribution and scheduled delivery workflows for enterprise users.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/15buK1do01RAB6ufuK3gQinUd3QRPNA2X/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Enterprise workflow</span><span class="tag">Reporting</span></div>
+      </article>
+      <article class="card">
+        <div class="type">AI documentation</div>
+        <h3>SemantX model builder fundamentals</h3>
+        <p class="desc">AI and model-building documentation for users working with knowledge workflows and model configuration.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1nh84Q4G1tDnn72N_zUfCDCqnadYwl9cH/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">AI docs</span><span class="tag">Model builder</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Example app guide</div>
+        <h3>ezeXtend User Manual</h3>
+        <p class="desc">Guide for the low-code framework, covering app screen creation, API connections, data display, widget configuration, parameter handling, preview modes, import/export workflows, keyboard shortcuts, and UI authorization.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/19kJR_tnlvN7sT8ZAydRfaJAtNgHCzfRA/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">API Connections</span><span class="tag">Widget Configuration</span><span class="tag">ezeScreens</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Quick start</div>
+        <h3>Food and nutrition quick start</h3>
+        <p class="desc">Quick start sample for a domain-specific workflow, built for fast onboarding and task completion.</p>
+        <div class="links"><a class="btn" href="https://drive.google.com/file/d/1_KLmwIWKvpNz1lvuIXmftA_gnHHI-sAD/view?usp=sharing" target="_blank">Open sample</a></div>
+        <div class="tags"><span class="tag">Quick start</span><span class="tag">Onboarding</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="section-head">
+      <div>
+        <h2>Process, standards, and support content</h2>
+        <p class="section-note">Process documentation and support content samples covering documentation governance, reusable content systems, release planning workflows, and product communication standards.</p>
+      </div>
+    </div>
+    <div class="compact">
+      <div class="mini">
+        <h3>Documentation systems</h3>
+        <ul>
+          <li>Style guides and SOPs for repeatable documentation delivery.</li>
+          <li>Doc-as-code workflows using Asciidoc, GitLab, Confluence, Markdown, and HTML.</li>
+          <li>Release planning for multi-version product documentation.</li>
+        </ul>
+        <div class="links">
+          <a class="btn secondary" href="https://drive.google.com/file/d/12wdV5SI9vbs_jPxH9KWbAGlIESaqsaDy/view?usp=sharing" target="_blank">Style guide</a>
+          <a class="btn secondary" href="https://drive.google.com/file/d/1sur1wmUscjFhaktEFc2PsuJiZzHKdiEN/view?usp=sharing" target="_blank">Process sample</a>
+        </div>
+      </div>
+      <div class="mini">
+        <h3>Product notifications</h3>
+        <ul>
+          <li>HTML templates for workflow status and licensing notifications.</li>
+          <li>Concise UX writing for transactional product communications.</li>
+          <li>Reusable template structure for enterprise product events.</li>
+        </ul>
+        <div class="links">
+          <a class="btn secondary" href="https://drive.google.com/file/d/1OkITaMQhxaE0az2h3KBv1N3bnFqmsVnR/view?usp=sharing" target="_blank">Notification email</a>
+          <a class="btn secondary" href="https://drive.google.com/file/d/1YA7mu3da397QEbtYt97k5dPXymQIFkcV/view?usp=sharing" target="_blank">License email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="content">
+    <div class="section-head">
+      <div>
+        <h2>Technical articles and published writing</h2>
+        <p class="section-note">Public technical writing samples demonstrating technical communication across DevOps, process improvement, SaaS tooling, and user-focused educational content.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="type">Author page</div>
+        <h3>TechNadu author portfolio</h3>
+        <p class="desc">Published technical articles covering VPN setup guides, streaming access workflows, privacy explainers, software reviews, and user-focused cybersecurity content.</p>
+        <div class="links"><a class="btn" href="https://www.technadu.com/author/srijani-ghosh/" target="_blank" rel="noopener noreferrer">Open link</a></div>
+        <div class="tags"><span class="tag">VPN</span><span class="tag">Guides</span><span class="tag">Reviews</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Author page</div>
+        <h3>Blogsdna author portfolio</h3>
+        <p class="desc">Published technical articles covering Windows troubleshooting, software guides, SaaS tools, mobile apps, browser workflows, and user-focused technical explainers.</p>
+        <div class="links"><a class="btn" href="https://www.blogsdna.com/author/srijani" target="_blank" rel="noopener noreferrer">Open link</a></div>
+        <div class="tags"><span class="tag">Technical articles</span><span class="tag">Windows guides</span><span class="tag">Troubleshooting</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Author page</div>
+        <h3>Silicophilic author portfolio</h3>
+        <p class="desc">Published troubleshooting guides, Windows fixes, software walkthroughs, and technical how-to content focused on user assistance and system-level problem solving.</p>
+        <div class="links"><a class="btn" href="https://silicophilic.com/author/srijani/" target="_blank" rel="noopener noreferrer">Open link</a></div>
+        <div class="tags"><span class="tag">Windows guides</span><span class="tag">Troubleshooting</span><span class="tag">How-to content</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Process article</div>
+        <h3>SIPOC model guide</h3>
+        <p class="desc">Process improvement explainer for a business and technology audience.</p>
+        <div class="links"><a class="btn" href="https://www.simplilearn.com/what-is-a-sipoc-model-article#how_does_the_sipoc_model_help_in_process_improvement" target="_blank" rel="noopener noreferrer">Open link</a></div>
+        <div class="tags"><span class="tag">Process</span><span class="tag">Business tech</span></div>
+      </article>
+      <article class="card">
+        <div class="type">DevOps article</div>
+        <h3>Jenkins plugins guide</h3>
+        <p class="desc">Technical overview for DevOps practitioners and learners.</p>
+        <div class="links"><a class="btn" href="https://www.knowledgehut.com/blog/devops/jenkins-plugins" target="_blank" rel="noopener noreferrer">Open link</a></div>
+        <div class="tags"><span class="tag">DevOps</span><span class="tag">Technical writing</span></div>
+      </article>
+      <article class="card">
+        <div class="type">Case study</div>
+        <h3>GPS theft tracking case study</h3>
+        <p class="desc">Customer-facing case study showing problem, solution, and outcome narrative.</p>
+        <div class="links"><a class="btn" href="https://vamosys.com/theft-truck-vehicle-identified-with-vamosys-gps/" target="_blank" rel="noopener noreferrer">Open link</a></div>
+        <div class="tags"><span class="tag">Case study</span><span class="tag">B2B content</span></div>
+      </article>
+    </div>
+  </section>
+  <section id="experience">
+    <div class="section-head">
+      <div>
+        <h2>Documentation impact</h2>
+        <p class="section-note">Enterprise documentation systems supporting release operations, developer enablement, structured authoring, and scalable product documentation workflows.</p>
+      </div>
+    </div>
+    <div class="compact">
+      <div class="mini">
+        <h3>Documentation delivery</h3>
+        <ul>
+          <li>Supported documentation delivery across multi-release analytics and enterprise SaaS platforms.</li>
+          <li>Developed user manuals, API documentation, onboarding guides, installation workflows, and release communication assets.</li>
+          <li>Created documentation for administrators, developers, analysts, and enterprise business users across complex platform environments.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Publishing and governance</h3>
+        <ul>
+          <li>Built structured authoring workflows using Asciidoc, Markdown, HTML, XML/DITA, and multi-format publishing pipelines.</li>
+          <li>Supported release coordination, documentation governance, editorial consistency, and scalable publishing workflows.</li>
+          <li>Collaborated across engineering, QA, product, and implementation teams to maintain release-aligned documentation systems.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>Srijani Ghosh</strong> | Senior Technical Writer | <a href="mailto:ghoshsrijani.freelancer@gmail.com">ghoshsrijani.freelancer@gmail.com</a> | <span>+91 7003705828</span>
+  </footer>
+</div>
+</body>
+</html>
