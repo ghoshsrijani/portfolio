@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srijani Ghosh | JumpCloud Senior Technical Writer Showcase (Pendo, Docs-as-Code & AI DocOps)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --blue: #016AD6;
+    --blue-dark: #014f9f;
+    --navy: #0b1830;
+    --orange: #FCA304;
+    --emerald: #059669;
+    --text: #1a1a1a;
+    --muted: #5f6673;
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --border: #dce4ef;
+    --tag: #e8f0fb;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.58;
+    font-size: 15px;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef2f8;
+    color: #0b1830;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 12.5px;
+  }
+  .page { max-width: 1160px; margin: 0 auto; padding: 28px; }
+
+  /* Hero matching index.html */
+  .hero {
+    background: linear-gradient(135deg, #0b1830, #016AD6);
+    color: #fff;
+    border-radius: 22px;
+    padding: 36px 38px;
+    margin-bottom: 20px;
+    box-shadow: 0 18px 50px rgba(1, 106, 214, 0.18);
+    position: relative;
+  }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(252, 163, 4, 0.18);
+    color: #ffd27a;
+    border: 1px solid rgba(252, 163, 4, 0.45);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(28px, 4.2vw, 44px);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .subtitle {
+    color: rgba(255,255,255,0.9);
+    font-size: 17.5px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .hero p {
+    max-width: 860px;
+    color: rgba(255,255,255,0.82);
+    font-size: 15px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--blue-dark); color: #fff; text-decoration: none; }
+  .btn.orange {
+    background: var(--orange);
+    color: #0b1830;
+  }
+  .btn.orange:hover {
+    background: #e59000;
+    color: #0b1830;
+  }
+  .btn.secondary {
+    background: #fff;
+    color: var(--blue-dark);
+    border: 1px solid var(--border);
+  }
+  .btn.secondary:hover {
+    background: #f0f5fc;
+  }
+
+  .nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0 24px;
+  }
+  .nav a {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    color: var(--blue-dark);
+    font-weight: 650;
+    font-size: 13px;
+  }
+  .nav a.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .num { color: var(--blue); font-weight: 800; font-size: 27px; line-height: 1.1; }
+  .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; margin-top: 6px; }
+
+  section { margin-bottom: 34px; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  h2 { font-size: 23px; color: var(--text); }
+  .section-note { color: var(--muted); max-width: 780px; font-size: 14px; margin-top: 4px; }
+
+  /* Simulated SaaS Admin Console (AegisIAM) */
+  .console-wrapper {
+    background: #0f172a;
+    border-radius: 18px;
+    border: 1px solid #1e293b;
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(11, 24, 48, 0.22);
+    color: #f8fafc;
+    position: relative;
+  }
+  .console-topbar {
+    background: #1e293b;
+    padding: 12px 20px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .console-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  .window-dots {
+    display: flex;
+    gap: 6px;
+    margin-right: 6px;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.r { background: #ef4444; }
+  .dot.y { background: #f59e0b; }
+  .dot.g { background: #10b981; }
+
+  .console-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pendo-trigger-btn {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pendo-trigger-btn:hover {
+    background: #0284c7;
+    color: #fff;
+  }
+  .whats-new-btn {
+    background: linear-gradient(135deg, #FCA304, #f59e0b);
+    color: #0b1830;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 14px rgba(252, 163, 4, 0.35);
+  }
+  .whats-new-btn:hover {
+    background: #ffb32c;
+  }
+
+  .console-body {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 470px;
+  }
+  .console-sidebar {
+    background: #0b1120;
+    border-right: 1px solid #1e293b;
+    padding: 18px 14px;
+  }
+  .sidebar-group-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    font-weight: 700;
+    margin: 12px 10px 8px;
+  }
+  .sidebar-item {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sidebar-item.active {
+    background: rgba(1, 106, 214, 0.25);
+    color: #38bdf8;
+    font-weight: 700;
+    border-left: 3px solid #38bdf8;
+  }
+  .sidebar-badge {
+    background: #065f46;
+    color: #6ee7b7;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+
+  .console-main {
+    padding: 24px;
+    background: #0f172a;
+    position: relative;
+  }
+  .console-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .console-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .console-subtitle {
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .step-pills {
+    display: flex;
+    gap: 8px;
+  }
+  .step-pill {
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .step-pill.active {
+    background: #016AD6;
+    color: #ffffff;
+    border-color: #38bdf8;
+  }
+
+  .console-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    position: relative;
+  }
+  .console-widget {
+    background: #1e293b;
+    border: 2px solid #334155;
+    border-radius: 14px;
+    padding: 18px;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  .console-widget.highlighted {
+    border-color: #FCA304;
+    box-shadow: 0 0 0 4px rgba(252, 163, 4, 0.22);
+    background: #233047;
+  }
+  .widget-step-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #38bdf8;
+    margin-bottom: 6px;
+  }
+  .widget-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .widget-desc {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+  }
+  .widget-config-box {
+    background: #0b1120;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: #93c5fd;
+    margin-bottom: 12px;
+  }
+  .widget-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.14);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  /* Pendo Interactive Tooltip Card */
+  .pendo-tooltip-panel {
+    margin-top: 22px;
+    background: linear-gradient(135deg, #ffffff, #f8fafc);
+    color: #0b1830;
+    border: 2px solid #FCA304;
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    position: relative;
+  }
+  .pendo-tooltip-panel.hidden {
+    display: none;
+  }
+  .pendo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .pendo-badge {
+    background: #0b1830;
+    color: #FCA304;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pendo-progress {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+  }
+  .pendo-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0b1830;
+    margin-bottom: 6px;
+  }
+  .pendo-body {
+    font-size: 13.8px;
+    color: #334155;
+    margin-bottom: 16px;
+    max-width: 820px;
+  }
+  .pendo-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pendo-doc-link {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #016AD6;
+  }
+  .pendo-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .pendo-btn {
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+  }
+  .pendo-btn.primary {
+    background: #016AD6;
+    color: #fff;
+    border-color: #016AD6;
+  }
+  .pendo-btn.primary:hover {
+    background: #014f9f;
+  }
+
+  /* Slide-Out Release Announcement Modal */
+  .release-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 17, 32, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    justify-content: flex-end;
+    z-index: 50;
+  }
+  .release-modal-backdrop.open {
+    display: flex;
+  }
+  .release-modal-drawer {
+    width: 440px;
+    max-width: 100%;
+    background: #ffffff;
+    color: #0b1830;
+    height: 100%;
+    padding: 26px;
+    overflow-y: auto;
+    border-left: 4px solid #FCA304;
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-close-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .modal-release-tag {
+    background: #e8f0fb;
+    color: #014f9f;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    text-transform: uppercase;
+  }
+  .modal-close-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-headline {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0b1830;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .modal-sub {
+    font-size: 13.5px;
+    color: #475569;
+    margin-bottom: 16px;
+  }
+  .modal-feature-list {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .modal-feature-list li {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #334155;
+  }
+  .modal-feature-list strong {
+    color: #0b1830;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .modal-cta-group {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Grid Cards matching index.html */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 26px rgba(16, 24, 40, 0.04);
+  }
+  .card.featured { border-top: 4px solid var(--orange); }
+  .card.blue-top { border-top: 4px solid var(--blue); }
+  .type {
+    font-size: 11px;
+    letter-spacing: .7px;
+    color: var(--blue);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h3 { font-size: 16.5px; line-height: 1.3; margin-bottom: 8px; color: var(--text); }
+  .desc { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+  .tag {
+    background: var(--tag);
+    color: var(--blue-dark);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 650;
+  }
+  .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .console-body { grid-template-columns: 1fr; }
+    .console-sidebar { display: none; }
+    .console-cards-grid, .grid, .grid-2 { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="eyebrow">JumpCloud Senior Technical Writer Showcase</div>
+    <h1>Srijani Ghosh — Docs-as-Code, AI DocOps &amp; In-App Onboarding</h1>
+    <div class="subtitle">Interactive Pendo Onboarding Tour · Docusaurus REST API &amp; SCIM 2.0 Runbooks · AI Hallucination Auditing</div>
+    <p>
+      Purpose-built showcase demonstrating how I architect Git-based Docs-as-Code pipelines, author RAG-optimized REST API &amp; IT Admin troubleshooting guides, design in-app Pendo onboarding microcopy, and enforce zero-hallucination AI editorial checks—cutting manual review cycles by <strong>30%</strong> and reducing recurring support tickets by <strong>50%</strong>.
+    </p>
+    <div class="hero-actions">
+      <a class="btn orange" href="#interactive-pendo-demo">Launch Interactive Pendo Demo ↓</a>
+      <a class="btn secondary" href="https://github.com/ghoshsrijani/aegis-iam-docs" target="_blank" rel="noopener noreferrer">View GitHub Repo (aegis-iam-docs) →</a>
+      <a class="btn secondary" href="index.html">← Back to Main Portfolio</a>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="index.html">← Main Portfolio</a>
+    <a href="#interactive-pendo-demo" class="active">1. Interactive Pendo Onboarding &amp; Release Modal</a>
+    <a href="#docs-as-code-repo">2. Docs-as-Code &amp; REST API Architecture</a>
+    <a href="#ai-prompt-library">3. AI DocOps Prompt Library &amp; Audit Video</a>
+  </nav>
+
+  <div class="stats">
+    <div class="stat"><div class="num">-30%</div><div class="label">Manual review cycle reduction via AI audit prompts</div></div>
+    <div class="stat"><div class="num">-50%</div><div class="label">Customer support query deflection via task HCAs</div></div>
+    <div class="stat"><div class="num">6+ Years</div><div class="label">B2B SaaS, API &amp; Agentic AI documentation</div></div>
+    <div class="stat"><div class="num">Draft 2020-12</div><div class="label">CI-gated JSON Schema &amp; Docusaurus link checks</div></div>
+  </div>
+
+  <!-- SECTION 1: INTERACTIVE PENDO ONBOARDING & RELEASE ANNOUNCEMENT DEMO -->
+  <section id="interactive-pendo-demo">
+    <div class="section-head">
+      <div>
+        <h2>1. Interactive In-App Onboarding &amp; Release Announcement Demo</h2>
+        <p class="section-note">
+          Simulated enterprise SaaS Admin Console (<strong>AegisIAM Directory &amp; Agentic Access Plane</strong>). Click through all 3 steps of the Pendo-style interactive tooltip tour or trigger the <strong>"What's New: Autonomous Agent Identity"</strong> slide-out release announcement modal.
+        </p>
+      </div>
+    </div>
+
+    <div class="console-wrapper">
+      <!-- Top Bar -->
+      <div class="console-topbar">
+        <div class="console-brand">
+          <div class="window-dots">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          </div>
+          <span>AegisIAM Admin Console · Unified Directory &amp; Agentic Access Plane</span>
+        </div>
+        <div class="console-controls">
+          <button type="button" class="pendo-trigger-btn" id="btn-restart-tour" onclick="startTour(1)">
+            Restart 3-Step Pendo Tour
+          </button>
+          <button type="button" class="whats-new-btn" id="btn-whats-new" onclick="toggleReleaseModal(true)">
+            <span>★ What's New: Autonomous Agent Identity</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="console-body">
+        <!-- Sidebar -->
+        <aside class="console-sidebar">
+          <div class="sidebar-group-title">Directory Plane</div>
+          <div class="sidebar-item">Users &amp; Human Sponsors</div>
+          <div class="sidebar-item active">
+            <span>Agentic Identities</span>
+            <span class="sidebar-badge">NEW</span>
+          </div>
+          <div class="sidebar-item">SCIM 2.0 Connectors</div>
+          <div class="sidebar-group-title">Security &amp; Governance</div>
+          <div class="sidebar-item">Least-Privilege RBAC</div>
+          <div class="sidebar-item">mTLS &amp; Token Rotation</div>
+          <div class="sidebar-item">SIEM Audit Webhooks</div>
+        </aside>
+
+        <!-- Main Interactive Workspace -->
+        <div class="console-main">
+          <div class="console-header-bar">
+            <div>
+              <div class="console-title">Autonomous Agent Identity &amp; Directory Provisioning</div>
+              <div class="console-subtitle">Tenant: <code>tnt_01J9X7K2M8P4Q6R9</code> · Enforcing Human-in-the-Loop MFA Attestation</div>
+            </div>
+            <div class="step-pills">
+              <button type="button" class="step-pill active" id="pill-step-1" onclick="startTour(1)">Step 1: Connect IdP</button>
+              <button type="button" class="step-pill" id="pill-step-2" onclick="startTour(2)">Step 2: Configure AI Agent RBAC</button>
+              <button type="button" class="step-pill" id="pill-step-3" onclick="startTour(3)">Step 3: Enable SCIM Sync</button>
+            </div>
+          </div>
+
+          <!-- 3 Console Modules -->
+          <div class="console-cards-grid">
+            <!-- Step 1 Target -->
+            <div class="console-widget highlighted" id="widget-step-1">
+              <span class="widget-step-num">Step 1 · Identity Provider</span>
+              <div class="widget-title">Connect Upstream IdP &amp; Human Sponsor</div>
+              <p class="widget-desc">Bind autonomous workloads to an MFA-verified human directory sponsor for cryptographic audit attribution.</p>
+              <div class="widget-config-box">
+                idp_provider: "jumpcloud-oidc"<br>
+                sponsor_id: "usr_01H8Z4W9X2K7M3N5P8"<br>
+                mfa_verified: true (FIDO2/WebAuthn)
+              </div>
+              <span class="widget-status">● Human Sponsor Verified</span>
+            </div>
+
+            <!-- Step 2 Target -->
+            <div class="console-widget" id="widget-step-2">
+              <span class="widget-step-num">Step 2 · Least-Privilege Policy</span>
+              <div class="widget-title">Configure AI Agent RBAC &amp; TTL</div>
+              <p class="widget-desc">Scope autonomous agents to explicit URN policies and short-lived OAuth 2.0 workload tokens (300–3600s).</p>
+              <div class="widget-config-box">
+                policy: "urn:aegis:policy:scim-queue-inspector"<br>
+                wildcard_admin: BLOCKED (403)<br>
+                token_ttl_seconds: 900
+              </div>
+              <span class="widget-status">● Least-Privilege Bound</span>
+            </div>
+
+            <!-- Step 3 Target -->
+            <div class="console-widget" id="widget-step-3">
+              <span class="widget-step-num">Step 3 · Directory Automation</span>
+              <div class="widget-title">Enable SCIM 2.0 Lifecycle Sync</div>
+              <p class="widget-desc">Automate user/sponsor provisioning and instant agent revocation when a sponsor's directory status changes.</p>
+              <div class="widget-config-box">
+                endpoint: "/scim/v2/Users"<br>
+                extension: "agentSponsorEligible: true"<br>
+                dlq_depth: 0 (244/250 rate quota)
+              </div>
+              <span class="widget-status">● SCIM 2.0 Sync Healthy</span>
+            </div>
+          </div>
+
+          <!-- Active Pendo Tooltip Box -->
+          <div class="pendo-tooltip-panel" id="pendo-tooltip">
+            <div class="pendo-header">
+              <span class="pendo-badge" id="pendo-step-badge">PENDO ONBOARDING TOUR · STEP 1 OF 3</span>
+              <span class="pendo-progress" id="pendo-step-target">Target Control: Identity Provider &amp; Sponsor Attestation</span>
+            </div>
+            <div class="pendo-title" id="pendo-step-title">Step 1: Connect IdP &amp; Verify Human Sponsor MFA</div>
+            <p class="pendo-body" id="pendo-step-body">
+              Every autonomous AI agent in AegisIAM requires an accountable human owner. Select an active directory user with FIDO2 or TOTP MFA enabled as the <code>sponsor_identity_id</code>. Requests referencing unverified sponsors fail closed with <code>422 ERR_SPONSOR_MFA_REQUIRED</code>.
+            </p>
+            <div class="pendo-footer">
+              <a class="pendo-doc-link" id="pendo-doc-link" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/docs/api/provision-agent-identity.md" target="_blank" rel="noopener noreferrer">
+                Open API Spec: POST /v1/agents/identities →
+              </a>
+              <div class="pendo-actions">
+                <button type="button" class="pendo-btn" id="pendo-prev-btn" onclick="prevTourStep()">← Previous</button>
+                <button type="button" class="pendo-btn primary" id="pendo-next-btn" onclick="nextTourStep()">Next: Configure AI Agent RBAC →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide-Out Release Announcement Modal -->
+          <div class="release-modal-backdrop" id="release-modal" aria-hidden="true">
+            <div class="release-modal-drawer" role="dialog" aria-labelledby="modal-title">
+              <div class="modal-close-row">
+                <span class="modal-release-tag">New in AegisIAM v4.8 · GA Release</span>
+                <button type="button" class="modal-close-btn" id="btn-close-modal" onclick="toggleReleaseModal(false)">✕ Close</button>
+              </div>
+              <h3 class="modal-headline" id="modal-title">What's New: Autonomous Agent Identity &amp; SCIM Governance</h3>
+              <p class="modal-sub">
+                Eliminate static service account keys for LangGraph orchestrators and MCP servers with short-lived workload certificates and human-in-the-loop directory attestation.
+              </p>
+              <ul class="modal-feature-list">
+                <li>
+                  <strong>1. Human-Attested Agent Provisioning API</strong>
+                  Issue ephemeral OAuth 2.0 credentials (<code>300–3600s</code> TTL) bound to an MFA-verified human sponsor via <code>POST /v1/agents/identities</code>.
+                </li>
+                <li>
+                  <strong>2. Automated Wildcard RBAC Guardrails</strong>
+                  Policy engine blocks <code>role:org-super-admin</code> and wildcard URNs at provisioning time (<code>403 ERR_WILDCARD_POLICY_DENIED</code>).
+                </li>
+                <li>
+                  <strong>3. Zero-Downtime SCIM 2.0 Token Rotation &amp; DLQ Replay</strong>
+                  Rotate SCIM bearer tokens with a 24-hour dual-token grace window and replay quarantined sync events via <code>aegis-cli scim dlq-replay</code>.
+                </li>
+              </ul>
+              <div class="modal-cta-group">
+                <button type="button" class="btn" style="justify-content:center;" onclick="toggleReleaseModal(false); startTour(1);">
+                  Launch 3-Step Interactive Admin Tour
+                </button>
+                <a class="btn secondary" style="justify-content:center;" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/docs/api/provision-agent-identity.md" target="_blank" rel="noopener noreferrer">
+                  Read Full REST API Documentation →
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DOCS-AS-CODE & API ARCHITECTURE -->
+  <section id="docs-as-code-repo">
+    <div class="section-head">
+      <div>
+        <h2>2. Docs-as-Code Repository &amp; API Architecture (<code>aegis-iam-docs</code>)</h2>
+        <p class="section-note">
+          Production Docusaurus 3 repository demonstrating Git-based pull-request workflows, automated JSON Schema Draft 2020-12 CI validation, strict broken-link gating (<code>onBrokenLinks: 'throw'</code>), and RAG-chunked information architecture.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card featured">
+        <div class="type">GitHub Repository &amp; CI Pipeline</div>
+        <h3>aegis-iam-docs (Docusaurus 3 + GitHub Actions)</h3>
+        <p class="desc">
+          Complete Docs-as-Code repository configured with automated schema validation (<code>.github/workflows/docs-ci.yml</code>), clean sidebars for API Reference and Admin Guides, and RAG semantic chunking standards.
+        </p>
+        <div class="links">
+          <a class="btn" href="https://github.com/ghoshsrijani/aegis-iam-docs" target="_blank" rel="noopener noreferrer">Open GitHub Repo</a>
+          <a class="btn secondary" href="https://github.com/ghoshsrijani/aegis-iam-docs/pull/1" target="_blank" rel="noopener noreferrer">View Merged PR #1 &amp; Review Checklist</a>
+        </div>
+        <div class="tags">
+          <span class="tag">Docusaurus 3</span>
+          <span class="tag">GitHub Actions CI</span>
+          <span class="tag">JSON Schema 2020-12</span>
+          <span class="tag">RAG Architecture</span>
+        </div>
+      </article>
+
+      <article class="card featured">
+        <div class="type">Formal Schema Contract</div>
+        <h3>Agent Identity JSON Schema (Draft 2020-12)</h3>
+        <p class="desc">
+          Authoritative machine-readable schema (<code>static/schemas/agent-identity.schema.json</code>) enforcing regex patterns, enum tiers, <code>300..3600</code> TTL bounds, and <code>additionalProperties: false</code>.
+        </p>
+        <div class="links">
+          <a class="btn" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/static/schemas/agent-identity.schema.json" target="_blank" rel="noopener noreferrer">Inspect JSON Schema</a>
+          <a class="btn secondary" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/docs/intro.md" target="_blank" rel="noopener noreferrer">Architecture Overview</a>
+        </div>
+        <div class="tags">
+          <span class="tag">OpenAPI / JSON Schema</span>
+          <span class="tag">CI Validation</span>
+          <span class="tag">Zero Drift</span>
+        </div>
+      </article>
+
+      <article class="card blue-top">
+        <div class="type">REST API Reference Guide</div>
+        <h3>POST /v1/agents/identities — Provision Agent Identity</h3>
+        <p class="desc">
+          End-to-end developer reference featuring request header tables, body schema constraints, copy-ready <code>cURL</code> and Python <code>requests</code> examples, <code>201 Created</code> payload, security callouts, and HTTP error triage table.
+        </p>
+        <div class="links">
+          <a class="btn" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/docs/api/provision-agent-identity.md" target="_blank" rel="noopener noreferrer">Read REST API Guide</a>
+        </div>
+        <div class="tags">
+          <span class="tag">REST API</span>
+          <span class="tag">cURL &amp; Python</span>
+          <span class="tag">RBAC Security</span>
+          <span class="tag">Error Triage</span>
+        </div>
+      </article>
+
+      <article class="card blue-top">
+        <div class="type">IT Admin Troubleshooting Runbook</div>
+        <h3>Troubleshoot SCIM 2.0 Directory Sync Failures</h3>
+        <p class="desc">
+          Task-oriented IT administrator runbook covering symptom triage matrices, zero-downtime OAuth bearer token rotation (<code>401</code>), attribute schema mapping fixes (<code>400</code>), batch rate-limit tuning (<code>429</code>), and CLI dead-letter queue replay.
+        </p>
+        <div class="links">
+          <a class="btn" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/docs/admin/troubleshoot-scim-sync.md" target="_blank" rel="noopener noreferrer">Read SCIM 2.0 Admin Guide</a>
+        </div>
+        <div class="tags">
+          <span class="tag">SCIM 2.0 (RFC 7644)</span>
+          <span class="tag">Support Deflection (-50%)</span>
+          <span class="tag">CLI Verification</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: AI DOCOPS PROMPT LIBRARY & AUDIT WALKTHROUGH -->
+  <section id="ai-prompt-library">
+    <div class="section-head">
+      <div>
+        <h2>3. AI DocOps Prompt Library &amp; Hallucination Audit Walkthrough</h2>
+        <p class="section-note">
+          Reusable prompt engineering templates standardized across rolling Agile releases to convert raw specs into RAG-chunked docs, audit drafts for hallucinated parameters (<strong>-30% review time</strong>), and synthesize release notes + Pendo microcopy.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="type">Prompt Template 01</div>
+        <h3>Engineering Spec → RAG-Chunked API Reference</h3>
+        <p class="desc">
+          Converts raw OpenAPI fragments or engineering notes into deterministic 6-section Docusaurus Markdown with explicit noun-phrase headings and zero invented parameters.
+        </p>
+        <div class="links">
+          <a class="btn" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/prompts/spec-to-api-doc.md" target="_blank" rel="noopener noreferrer">View spec-to-api-doc.md</a>
+        </div>
+        <div class="tags"><span class="tag">Prompt Engineering</span><span class="tag">RAG Chunking</span></div>
+      </article>
+
+      <article class="card">
+        <div class="type">Prompt Template 02</div>
+        <h3>Style, Security &amp; Hallucination Auditor</h3>
+        <p class="desc">
+          Forensic auditor comparing AI drafts against ground-truth JSON Schemas to catch invented endpoints, out-of-bounds TTLs, wildcard RBAC risks, and passive voice.
+        </p>
+        <div class="links">
+          <a class="btn" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/prompts/style-and-hallucination-auditor.md" target="_blank" rel="noopener noreferrer">View style-and-hallucination-auditor.md</a>
+        </div>
+        <div class="tags"><span class="tag">Quality Control</span><span class="tag">-30% Review Time</span></div>
+      </article>
+
+      <article class="card">
+        <div class="type">Prompt Template 03</div>
+        <h3>Multi-Channel Release Notes &amp; Pendo Synthesizer</h3>
+        <p class="desc">
+          Transforms raw Jira tickets into synchronized Docusaurus release notes, Pendo slide-out announcement modals, and character-budgeted 3-step tooltip tours.
+        </p>
+        <div class="links">
+          <a class="btn" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/prompts/release-notes-synthesizer.md" target="_blank" rel="noopener noreferrer">View release-notes-synthesizer.md</a>
+        </div>
+        <div class="tags"><span class="tag">Release Ops</span><span class="tag">Pendo UX Microcopy</span></div>
+      </article>
+    </div>
+
+    <div class="card featured" style="margin-top: 16px;">
+      <div class="type">Process-Improvement Demo &amp; Video Walkthrough</div>
+      <h3>Side-by-Side Hallucination Audit Showcase ("Before vs. After")</h3>
+      <p class="desc">
+        Visual comparison demonstrating how the <code>style-and-hallucination-auditor.md</code> prompt detects and remediates 5 critical defects (invented <code>?skip_mfa=true</code> query parameter, non-existent <code>auto_approve_admin</code> field, <code>86400s</code> TTL violation, and wildcard RBAC policy) against <code>agent-identity.schema.json</code>.
+      </p>
+      <div class="links">
+        <a class="btn" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/demo-audit.html" target="_blank" rel="noopener noreferrer">View Interactive Audit HTML Source</a>
+        <a class="btn secondary" href="https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/ai-docops-hallucination-audit-walkthrough.webm" target="_blank" rel="noopener noreferrer">Download Walkthrough Video (.webm)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><strong>Srijani Ghosh</strong> | Senior Technical Writer | <a href="mailto:ghoshsrijani.freelancer@gmail.com">ghoshsrijani.freelancer@gmail.com</a> | +91 7003705828</div>
+    <div><a href="index.html">Main Portfolio</a> · <a href="https://github.com/ghoshsrijani/aegis-iam-docs" target="_blank" rel="noopener noreferrer">GitHub: aegis-iam-docs</a> · <a href="https://www.linkedin.com/in/srijani-ghosh/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+  </footer>
+
+</div>
+
+<script>
+  const TOUR_STEPS = {
+    1: {
+      badge: "PENDO ONBOARDING TOUR · STEP 1 OF 3",
+      target: "Target Control: Identity Provider & Sponsor Attestation",
+      title: "Step 1: Connect IdP & Verify Human Sponsor MFA",
+      body: "Every autonomous AI agent in AegisIAM requires an accountable human owner. Select an active directory user with FIDO2 or TOTP MFA enabled as the sponsor_identity_id. Requests referencing unverified sponsors fail closed with 422 ERR_SPONSOR_MFA_REQUIRED.",
+      docLabel: "Open API Spec: POST /v1/agents/identities →",
+      docUrl: "https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/docs/api/provision-agent-identity.md",
+      nextLabel: "Next: Configure AI Agent RBAC →"
+    },
+    2: {
+      badge: "PENDO ONBOARDING TOUR · STEP 2 OF 3",
+      target: "Target Control: Least-Privilege RBAC & Ephemeral Token TTL",
+      title: "Step 2: Configure AI Agent RBAC & Short-Lived Token TTL",
+      body: "Bind explicit least-privilege URN policies (e.g., urn:aegis:policy:scim-queue-inspector) and set token_ttl_seconds between 300 and 3600 seconds. Wildcard policies (*:*) are automatically rejected with 403 ERR_WILDCARD_POLICY_DENIED.",
+      docLabel: "Inspect JSON Schema (Draft 2020-12) →",
+      docUrl: "https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/static/schemas/agent-identity.schema.json",
+      nextLabel: "Next: Enable SCIM Sync →"
+    },
+    3: {
+      badge: "PENDO ONBOARDING TOUR · STEP 3 OF 3",
+      target: "Target Control: SCIM 2.0 Directory Sync & Dead-Letter Replay",
+      title: "Step 3: Enable SCIM 2.0 Sync & Verify Queue Health",
+      body: "Map the enterprise extension attribute agentSponsorEligible (boolean) in your upstream IdP and monitor sync health via aegis-cli scim status. If a sponsor is deprovisioned via SCIM, all bound agent tokens are revoked immediately.",
+      docLabel: "Open SCIM 2.0 Troubleshooting Runbook →",
+      docUrl: "https://github.com/ghoshsrijani/aegis-iam-docs/blob/main/docs/admin/troubleshoot-scim-sync.md",
+      nextLabel: "Complete Onboarding Tour ✓"
+    }
+  };
+
+  let currentStep = 1;
+
+  function startTour(stepNumber) {
+    currentStep = stepNumber;
+    const tooltip = document.getElementById('pendo-tooltip');
+    tooltip.classList.remove('hidden');
+
+    const stepData = TOUR_STEPS[stepNumber];
+    document.getElementById('pendo-step-badge').textContent = stepData.badge;
+    document.getElementById('pendo-step-target').textContent = stepData.target;
+    document.getElementById('pendo-step-title').textContent = stepData.title;
+    document.getElementById('pendo-step-body').textContent = stepData.body;
+
+    const docLink = document.getElementById('pendo-doc-link');
+    docLink.textContent = stepData.docLabel;
+    docLink.href = stepData.docUrl;
+
+    document.getElementById('pendo-next-btn').textContent = stepData.nextLabel;
+    document.getElementById('pendo-prev-btn').style.visibility = stepNumber === 1 ? 'hidden' : 'visible';
+
+    for (let i = 1; i <= 3; i++) {
+      const widget = document.getElementById('widget-step-' + i);
+      const pill = document.getElementById('pill-step-' + i);
+      if (i === stepNumber) {
+        widget.classList.add('highlighted');
+        pill.classList.add('active');
+      } else {
+        widget.classList.remove('highlighted');
+        pill.classList.remove('active');
+      }
+    }
+  }
+
+  function nextTourStep() {
+    if (currentStep < 3) {
+      startTour(currentStep + 1);
+    } else {
+      startTour(1);
+    }
+  }
+
+  function prevTourStep() {
+    if (currentStep > 1) {
+      startTour(currentStep - 1);
+    }
+  }
+
+  function toggleReleaseModal(show) {
+    const modal = document.getElementById('release-modal');
+    if (show) {
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    } else {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  }
+</script>
+</body>
+</html>
